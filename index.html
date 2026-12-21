@@ -47,7 +47,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2
 <p>Tacos gratinés, pizzas, cheese naans, burgers et plus, servis jour et nuit au cœur de Kénitra. Commandez en deux clics sur WhatsApp.</p>
 <div class="cta"><a class="b by" href="#menu">Voir le menu</a><a class="b bw" href="https://www.google.com/maps/search/?api=1&query=Snack%20H24%2017%20Av.%20Tariq%20Ibn%20Ziad%20K%C3%A9nitra" target="_blank" rel="noopener">Itinéraire</a></div>
 <div class="strip" aria-hidden="true">
-<img src="img/tacos.jpg" alt=""><img src="img/pizzas.jpg" alt=""><img src="img/burgers.jpg" alt=""><img src="img/naans.jpg" alt=""><img src="img/burritos.jpg" alt=""><img src="img/fries.jpg" alt=""><img src="img/desserts.jpg" alt="">
+<img src="img/tacos.jpg?v=2" alt=""><img src="img/pizzas.jpg?v=2" alt=""><img src="img/burgers.jpg?v=2" alt=""><img src="img/naans.jpg?v=2" alt=""><img src="img/burritos.jpg?v=2" alt=""><img src="img/fries.jpg?v=2" alt=""><img src="img/desserts.jpg?v=2" alt="">
 </div>
 <div class="info"><div><b>Ouvert 24h/24</b>7 jours sur 7</div><div><b>17 Av. Tariq Ibn Ziad</b>Kénitra</div><div><b>Commande WhatsApp</b>Sur place ou à emporter</div></div>
 </div></header>
@@ -158,9 +158,9 @@ const M=[
 {id:"boissons",t:"Boissons",img:"boissons",it:[["Eau",5],["Soda",8]]}
 ];
 const $=i=>document.getElementById(i);
-$("tiles").innerHTML=M.map(c=>`<a class="tile" href="#${c.id}"><img src="img/${c.img}.jpg" alt="" loading="lazy"><span>${c.t}<small>${c.it.length} choix</small></span></a>`).join('');
+$("tiles").innerHTML=M.map(c=>`<a class="tile" href="#${c.id}"><img src="img/${c.img}.jpg?v=2" alt="" loading="lazy"><span>${c.t}<small>${c.it.length} choix</small></span></a>`).join('');
 $("cats").innerHTML=M.map(c=>`<a href="#${c.id}">${c.t}</a>`).join('');
-$("secs").innerHTML=M.map(c=>`<section class="sec" id="${c.id}"><div class="sh"><img src="img/${c.img}.jpg" alt=""><div><h2>${c.t}</h2><small>${c.it.length} choix</small></div></div><div class="its">${c.it.map((x,i)=>{
+$("secs").innerHTML=M.map(c=>`<section class="sec" id="${c.id}"><div class="sh"><img src="img/${c.img}.jpg?v=2" alt=""><div><h2>${c.t}</h2><small>${c.it.length} choix</small></div></div><div class="its">${c.it.map((x,i)=>{
  const desc=typeof x[1]==="string"?x[1]:"";const p=desc?x[2]:x[1];
  if(c.sz) return `<div class="it"><div class="n"><b>${x[0]}</b><small>M ${x[1]} DH · L ${x[2]} DH</small></div><div class="sz"><button data-a="${c.id}|${i}|M" aria-label="Ajouter ${x[0]} taille M">+ M <span>${x[1]}</span></button><button data-a="${c.id}|${i}|L" aria-label="Ajouter ${x[0]} taille L">+ L <span>${x[2]}</span></button></div></div>`;
  return `<div class="it"><div class="n"><b>${x[0]}</b>${desc?`<small>${desc}</small>`:''}</div><span class="p">${p} DH</span><button class="add" data-a="${c.id}|${i}" aria-label="Ajouter ${x[0]}">+</button></div>`}).join('')}</div></section>`).join('');
